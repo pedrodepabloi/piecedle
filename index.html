@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piecedle · Adivina el personaje de One Piece</title>
+  <meta name="claude:search" content="Juego diario de adivinanzas estilo Wordle con personajes de One Piece. El jugador escribe nombres y cada intento muestra casillas verdes, naranjas o rojas comparando género, afiliación, fruta, haki, recompensa, altura, origen y arco. Tema pirata azul marino y dorado, con modo práctica y estadísticas." />
+  <meta name="description" content="Juego diario: adivina el personaje de One Piece del día." />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0b1d33" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1 class="logo">Piecedle</h1>
+    <p class="tagline">Adivina el personaje de One Piece del día</p>
+    <nav class="modes">
+      <a class="mode" href="personajes.html">📖 Personajes y arcos</a>
+      <button class="icon-btn" id="btn-help" title="Cómo jugar">?</button>
+      <button class="icon-btn" id="btn-stats" title="Estadísticas">📊</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel intro">
+      <p id="intro-text">¿Quién es el personaje de hoy? Escribe un nombre para empezar.</p>
+      <p class="counter"><span id="attempts">0</span> intentos · <span id="pool-size"></span> personajes posibles</p>
+      <div class="hints">
+        <div class="hint" id="hint-1"><span class="hint-icon">🏴‍☠️</span><span class="hint-label">Epíteto</span><span class="hint-lock"></span></div>
+        <div class="hint" id="hint-2"><span class="hint-icon">🔤</span><span class="hint-label">Iniciales</span><span class="hint-lock"></span></div>
+      </div>
+      <p class="hint-reveal" id="hint-reveal" hidden></p>
+    </section>
+
+    <section class="search" id="search-box">
+      <input id="guess-input" type="text" autocomplete="off" spellcheck="false" placeholder="Escribe un personaje…" aria-label="Buscar personaje" />
+      <button id="guess-btn" aria-label="Adivinar">➤</button>
+      <ul id="suggestions" class="suggestions" hidden></ul>
+    </section>
+
+    <section class="win panel" id="win-box" hidden>
+      <h2 id="win-title">¡Lo lograste!</h2>
+      <div class="win-char">
+        <div class="avatar big" id="win-avatar"></div>
+        <div>
+          <p class="win-name" id="win-name"></p>
+          <p class="win-epithet" id="win-epithet"></p>
+        </div>
+      </div>
+      <p id="win-sub"></p>
+      <div class="win-actions">
+        <button class="btn" id="share-btn">Compartir resultado</button>
+      </div>
+      <p class="next" id="next-box">Próximo personaje en <strong id="countdown">--:--:--</strong></p>
+    </section>
+
+    <section class="board-wrap">
+      <div class="board" id="board">
+        <div class="row head">
+          <div>Personaje</div>
+          <div>Género</div>
+          <div>Afiliación</div>
+          <div>Fruta del Diablo</div>
+          <div>Haki</div>
+          <div>Recompensa</div>
+          <div>Altura</div>
+          <div>Origen</div>
+          <div>Primer arco</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel legend">
+      <span><i class="sq ok"></i> Correcto</span>
+      <span><i class="sq partial"></i> Parcial</span>
+      <span><i class="sq bad"></i> Incorrecto</span>
+      <span>⬆️ ⬇️ Mayor / menor</span>
+    </section>
+
+    <p class="yesterday" id="yesterday"></p>
+  </main>
+
+  <footer>
+    <a href="personajes.html">Personajes y arcos</a> · Proyecto de fans sin fines de lucro. One Piece © Eiichiro Oda / Shueisha / Toei Animation.
+  </footer>
+
+  <dialog id="help-dialog">
+    <h2>Cómo jugar</h2>
+    <p>Adivina el personaje de One Piece. Cada día hay uno nuevo (cambia a medianoche, hora local).</p>
+    <ul>
+      <li><b class="t ok">Verde</b>: la propiedad es exactamente igual.</li>
+      <li><b class="t partial">Naranjo</b>: coincide en parte (por ejemplo, comparte algún tipo de Haki).</li>
+      <li><b class="t bad">Rojo</b>: no coincide.</li>
+      <li><b>⬆️ / ⬇️</b>: la recompensa, altura o arco del personaje secreto es mayor / menor.</li>
+    </ul>
+    <p>Haki: <b>👀</b> Observación · <b><span style="filter:grayscale(1) brightness(.45) contrast(1.4)">💪</span></b> Armadura · <b>👑</b> Rey.</p>
+    <p>El <b>primer arco</b> es el arco en que el personaje aparece por primera vez. Las recompensas están en berries (฿) y abreviadas: K = mil, M = millones, B = mil millones. Una recompensa <b>฿0</b> significa sin recompensa conocida.</p>
+    <p>Pistas: el epíteto se desbloquea a los 5 intentos y las iniciales a los 9.</p>
+    <p>¿Dudas con un personaje o un arco? Revisa <a href="personajes.html">Personajes y arcos</a>.</p>
+    <form method="dialog"><button class="btn">¡A navegar!</button></form>
+  </dialog>
+
+  <dialog id="stats-dialog">
+    <h2>Estadísticas (modo diario)</h2>
+    <div class="stats">
+      <div><strong id="st-played">0</strong><span>Jugados</span></div>
+      <div><strong id="st-streak">0</strong><span>Racha</span></div>
+      <div><strong id="st-best">0</strong><span>Mejor racha</span></div>
+      <div><strong id="st-avg">–</strong><span>Prom. intentos</span></div>
+    </div>
+    <form method="dialog"><button class="btn">Cerrar</button></form>
+  </dialog>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data/characters.js"></script>
+  <script src="data/images.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
